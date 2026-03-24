@@ -1,0 +1,237 @@
+/* ===== Overlay ===== */
+.eim-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+/* ===== Modal Container ===== */
+.eim-container {
+  background: #ffffff;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: eimSlideIn 0.25s ease-out;
+}
+
+@keyframes eimSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ===== Header ===== */
+.eim-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.eim-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #1a1a2e;
+}
+
+.eim-close-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #6c757d;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.eim-close-btn:hover {
+  background: #f1f3f5;
+  color: #333;
+}
+
+/* ===== Error Banner ===== */
+.eim-error-banner {
+  margin: 12px 24px 0;
+  padding: 10px 14px;
+  background: #fff5f5;
+  color: #c0392b;
+  border: 1px solid #f5c6cb;
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+/* ===== Form ===== */
+.eim-form {
+  padding: 20px 24px 24px;
+}
+
+.eim-form-group {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.eim-form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 6px;
+}
+
+.eim-required {
+  color: #e74c3c;
+}
+
+.eim-form-group input,
+.eim-form-group select,
+.eim-form-group textarea {
+  padding: 10px 12px;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  color: #333;
+  background: #fff;
+}
+
+.eim-form-group input:focus,
+.eim-form-group select:focus,
+.eim-form-group textarea:focus {
+  outline: none;
+  border-color: #4a90d9;
+  box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.15);
+}
+
+.eim-form-group textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+/* ===== Two-column row ===== */
+.eim-form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.eim-form-row .eim-form-group {
+  flex: 1;
+}
+
+/* ===== Disabled inputs (read-only meta) ===== */
+.eim-input-disabled {
+  background: #f8f9fa !important;
+  color: #868e96 !important;
+  cursor: not-allowed;
+  border-color: #e9ecef !important;
+}
+
+/* ===== Field error ===== */
+.eim-field-error {
+  color: #e74c3c;
+  font-size: 0.78rem;
+  margin-top: 4px;
+}
+
+/* ===== Field hint ===== */
+.eim-field-hint {
+  color: #868e96;
+  font-size: 0.78rem;
+  margin-top: 4px;
+}
+
+/* ===== Actions ===== */
+.eim-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e9ecef;
+}
+
+.eim-btn-cancel {
+  padding: 10px 20px;
+  border: 1px solid #dee2e6;
+  background: #ffffff;
+  color: #495057;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.eim-btn-cancel:hover {
+  background: #f8f9fa;
+  border-color: #adb5bd;
+}
+
+.eim-btn-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.eim-btn-submit {
+  padding: 10px 24px;
+  border: none;
+  background: #4a90d9;
+  color: #ffffff;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.eim-btn-submit:hover {
+  background: #357abd;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(74, 144, 217, 0.3);
+}
+
+.eim-btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 500px) {
+  .eim-form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .eim-container {
+    max-width: 100%;
+    margin: 10px;
+  }
+
+  .eim-actions {
+    flex-direction: column;
+  }
+
+  .eim-btn-cancel,
+  .eim-btn-submit {
+    width: 100%;
+    text-align: center;
+  }
+}

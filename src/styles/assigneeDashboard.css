@@ -1,0 +1,896 @@
+
+.assignee-dashboard {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f0f2f5;
+  color: #2c3e50;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ---------- SIDEBAR ---------- */
+
+.assignee-dashboard .assignee-sidebar {
+  width: 260px;
+  min-width: 260px;
+  background-color: #000000;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 200;
+  overflow-y: auto;
+}
+
+.assignee-dashboard .sidebar-brand {
+  padding: 20px 20px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.assignee-dashboard .sidebar-brand h2 {
+  font-size: 1.3rem;
+  color: #ffffff;
+  margin: 0;
+}
+
+.assignee-dashboard .deloitte-dot-sm {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #86BC25;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* Sidebar — Profile */
+
+.assignee-dashboard .assignee-profile {
+  padding: 24px 20px 16px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.assignee-dashboard .profile-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: #4a90d9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.assignee-dashboard .profile-avatar span {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.assignee-dashboard .profile-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.assignee-dashboard .profile-email {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+/* Empty state container */
+.dashboard-empty,
+.kanban-empty-state,
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;  /* Adjust this based on your layout */
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.empty-state .empty-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.empty-state h3 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  font-size: 16px;
+  color: #6b7280;
+  margin: 0;
+}
+
+
+/* Sidebar — Stats */
+
+.assignee-dashboard .assignee-stats {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.assignee-dashboard .stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.assignee-dashboard .stat-number {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.assignee-dashboard .stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+/* Sidebar — Footer / Logout */
+
+.assignee-dashboard .sidebar-footer {
+  padding: 16px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.assignee-dashboard .btn-logout-sidebar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 16px;
+  background-color: rgba(231, 76, 60, 0.15);
+  color: #e74c3c;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.assignee-dashboard .btn-logout-sidebar:hover {
+  background-color: rgba(231, 76, 60, 0.3);
+}
+
+/* ---------- MAIN CONTENT ---------- */
+
+.assignee-dashboard .assignee-main {
+  margin-left: 260px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------- HEADER ---------- */
+
+.assignee-dashboard .assignee-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e1e4e8;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.assignee-dashboard .header-search {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border: 1px solid #e1e4e8;
+  border-radius: 8px;
+  padding: 8px 14px;
+  width: 350px;
+  transition: border-color 0.2s;
+}
+
+.assignee-dashboard .header-search:focus-within {
+  border-color: #4a90d9;
+  box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.15);
+}
+
+.assignee-dashboard .search-icon {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.assignee-dashboard .search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #2c3e50;
+  font-size: 0.9rem;
+}
+
+.assignee-dashboard .search-input::placeholder {
+  color: #95a5a6;
+}
+
+.assignee-dashboard .search-clear {
+  background: none;
+  border: none;
+  color: #95a5a6;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0 4px;
+}
+
+.assignee-dashboard .search-clear:hover {
+  color: #e74c3c;
+}
+
+.assignee-dashboard .header-brand h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0;
+}
+
+.assignee-dashboard .deloitte-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #86BC25;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+/* ---------- KANBAN BOARD ---------- */
+
+.assignee-dashboard .kanban-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  min-height: 500px;
+  padding: 24px;
+  flex: 1;
+}
+
+.assignee-dashboard .kanban-column {
+  background-color: #f0f2f5;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e1e4e8;
+  min-height: 400px;
+}
+
+.assignee-dashboard .column-header {
+  padding: 14px 16px;
+  border-top: 4px solid #6c757d;
+  border-radius: 8px 8px 0 0;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.assignee-dashboard .column-icon {
+  font-size: 1rem;
+  margin-right: 8px;
+}
+
+.assignee-dashboard .column-title {
+  flex: 1;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #2c3e50;
+  margin: 0;
+}
+
+.assignee-dashboard .column-count {
+  background-color: #f0f2f5;
+  color: #95a5a6;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.assignee-dashboard .column-body {
+  flex: 1;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.assignee-dashboard .column-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: #95a5a6;
+  margin: 0;
+}
+
+/* ---------- ISSUE CARDS — SIMPLIFIED ---------- */
+
+.assignee-dashboard .kanban-card {
+  background-color: #ffffff;
+  border: 1px solid #e1e4e8;
+  border-radius: 8px;
+  padding: 14px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+  border-left: 3px solid #e1e4e8; /* Simple gray border */
+}
+
+/* Simple hover - just change border color */
+.assignee-dashboard .kanban-card:hover {
+  border-color: #cbd5e0;
+}
+
+/* Remove priority border colors - keep it simple */
+.assignee-dashboard .kanban-card-priority-high,
+.assignee-dashboard .kanban-card-priority-medium,
+.assignee-dashboard .kanban-card-priority-low {
+  border-left-color: #e1e4e8; /* All same color */
+}
+
+.assignee-dashboard .card-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin: 0 0 6px;
+  line-height: 1.3;
+}
+
+.assignee-dashboard .card-desc {
+  font-size: 0.78rem;
+  color: #95a5a6;
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+
+.assignee-dashboard .card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+/* Simplified priority badge - no bright colors */
+.assignee-dashboard .priority-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.3px;
+  background-color: #e9ecef; /* Light gray background */
+  color: #6c757d; /* Gray text */
+  border: 1px solid #dee2e6; /* Gray border */
+}
+
+
+.assignee-dashboard .card-date {
+  font-size: 0.72rem;
+  color: #95a5a6;
+  font-weight: 600;
+}
+
+.assignee-dashboard .card-assignee {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid #e1e4e8;
+}
+
+.assignee-dashboard .assignee-avatar-sm {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #4a90d9;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.assignee-dashboard .assignee-avatar-sm img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.assignee-dashboard .assignee-name-sm {
+  font-size: 0.75rem;
+  color: #95a5a6;
+}
+
+/* ---------- MODAL OVERLAY ---------- */
+
+.assignee-dashboard .modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.assignee-dashboard .issue-detail-modal {
+  background: #ffffff;
+  border: 1px solid #e1e4e8;
+  border-radius: 12px;
+  width: 560px;
+  max-width: 90vw;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 0;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- MODAL — Additional Info Section ---------- */
+
+.assignee-dashboard .detail-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columns side by side */
+  gap: 20px;
+  margin-top: 0;
+  padding: 0 24px 20px 24px;
+}
+
+.assignee-dashboard .meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.assignee-dashboard .meta-item label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #95a5a6;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.assignee-dashboard .meta-item span {
+  font-size: 0.9rem;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+/* Type badge styling */
+.assignee-dashboard .type-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background-color: #e9ecef;
+  color: #6c757d;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+/* Tags styling */
+.assignee-dashboard .tags {
+  color: #6c757d;
+  font-style: italic;
+  font-size: 0.85rem;
+}
+
+/* Responsive - stack on mobile */
+@media (max-width: 768px) {
+  .assignee-dashboard .detail-meta-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+
+
+.assignee-dashboard .modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: #f0f2f5;
+  border: 1px solid #e1e4e8;
+  color: #2c3e50;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  z-index: 10;
+}
+
+.assignee-dashboard .modal-close:hover {
+  background: #e1e4e8;
+  color: #2c3e50;
+}
+
+/* ---------- MODAL — NO PRIORITY BANNER ---------- */
+
+.assignee-dashboard .detail-priority-banner {
+  display: none; /* Hide the colorful banner completely */
+}
+
+/* ---------- MODAL — Title ---------- */
+
+.assignee-dashboard .detail-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 24px 24px 16px;
+  padding-top: 20px; /* Add space at top since banner is gone */
+}
+
+/* ---------- MODAL — Description ---------- */
+
+.assignee-dashboard .detail-section {
+  padding: 0 24px;
+  margin-bottom: 20px;
+}
+
+.assignee-dashboard .detail-section label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #95a5a6;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.assignee-dashboard .detail-description {
+  font-size: 0.9rem;
+  color: #2c3e50;
+  line-height: 1.6;
+  margin: 0;
+  background: #f0f2f5;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #e1e4e8;
+}
+
+/* ---------- MODAL — Info Grid ---------- */
+
+
+
+.assignee-dashboard .detail-unified-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Always 2 columns */
+  gap: 20px;
+  padding: 24px;
+  background: #f8f9fa;
+  border-top: 1px solid #e1e4e8;
+  border-bottom: 1px solid #e1e4e8;
+}
+
+.assignee-dashboard .detail-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.assignee-dashboard .detail-field label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #95a5a6;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.assignee-dashboard .detail-field span {
+  font-size: 0.9rem;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+/* Priority badge */
+.assignee-dashboard .detail-field .priority-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background-color: #e9ecef;
+  color: #6c757d;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+/* Assignee with avatar */
+.assignee-dashboard .detail-assignee {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.assignee-dashboard .assignee-avatar-md {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #4a90d9;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0; /* Prevent avatar from shrinking */
+}
+
+.assignee-dashboard .assignee-avatar-md span {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.assignee-dashboard .assignee-avatar-md img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Status dropdown */
+.assignee-dashboard .status-dropdown {
+  padding: 8px 12px;
+  background-color: #ffffff;
+  border: 1px solid #e1e4e8;
+  border-radius: 8px;
+  color: #2c3e50;
+  font-size: 0.9rem;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.assignee-dashboard .status-dropdown:focus {
+  border-color: #4a90d9;
+  box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.15);
+}
+
+/* Type badge */
+.assignee-dashboard .type-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background-color: #e9ecef;
+  color: #6c757d;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+/* Tags */
+.assignee-dashboard .tags {
+  color: #6c757d;
+  font-style: italic;
+  font-size: 0.85rem;
+}
+
+/* Responsive - stack on mobile */
+@media (max-width: 768px) {
+  .assignee-dashboard .detail-unified-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+.assignee-dashboard .priority-badge.high,
+.assignee-dashboard .priority-badge.medium,
+.assignee-dashboard .priority-badge.low {
+  background-color: #e9ecef !important;
+  color: #6c757d !important;
+  border-color: #dee2e6 !important;
+}
+
+
+
+
+/* ---------- MODAL — Assignee ---------- */
+
+.assignee-dashboard .detail-assignee {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.assignee-dashboard .assignee-avatar-md {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #4a90d9;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.assignee-dashboard .assignee-avatar-md span {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.assignee-dashboard .assignee-avatar-md img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- MODAL — Status Dropdown ---------- */
+
+.assignee-dashboard .status-dropdown {
+  padding: 8px 12px;
+  background-color: #ffffff;
+  border: 1px solid #e1e4e8;
+  border-radius: 8px;
+  color: #2c3e50;
+  font-size: 0.9rem;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.assignee-dashboard .status-dropdown:focus {
+  border-color: #4a90d9;
+  box-shadow: 0 0 0 3px rgba(74, 144, 217, 0.15);
+}
+
+/* ---------- MODAL — Actions ---------- */
+
+.assignee-dashboard .detail-actions {
+  display: flex;
+  gap: 12px;
+  padding: 20px 24px 24px;
+  border-top: 1px solid #e1e4e8;
+}
+
+.assignee-dashboard .btn-save-status {
+  flex: 1;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.assignee-dashboard .btn-save-status.active {
+  background-color: #4a90d9;
+  color: #ffffff;
+}
+
+.assignee-dashboard .btn-save-status.active:hover {
+  background-color: #357abd;
+}
+
+.assignee-dashboard .btn-save-status.disabled {
+  background-color: #f0f2f5;
+  color: #95a5a6;
+  cursor: not-allowed;
+}
+
+.assignee-dashboard .btn-cancel {
+  padding: 10px 24px;
+  background-color: #ffffff;
+  border: 1px solid #e1e4e8;
+  border-radius: 8px;
+  color: #2c3e50;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.assignee-dashboard .btn-cancel:hover {
+  background-color: #f0f2f5;
+}
+
+/* ---------- SCROLLBARS ---------- */
+
+.assignee-dashboard .column-body::-webkit-scrollbar,
+.assignee-dashboard .issue-detail-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.assignee-dashboard .column-body::-webkit-scrollbar-track,
+.assignee-dashboard .issue-detail-modal::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.assignee-dashboard .column-body::-webkit-scrollbar-thumb,
+.assignee-dashboard .issue-detail-modal::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+.assignee-dashboard .column-body::-webkit-scrollbar-thumb:hover,
+.assignee-dashboard .issue-detail-modal::-webkit-scrollbar-thumb:hover {
+  background: #95a5a6;
+}
+
+/* ---------- RESPONSIVE — Tablet ---------- */
+
+@media (max-width: 1024px) {
+  .assignee-dashboard .kanban-board {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 16px;
+    gap: 14px;
+  }
+}
+
+/* ---------- RESPONSIVE — Mobile ---------- */
+
+@media (max-width: 768px) {
+  .assignee-dashboard .assignee-sidebar {
+    width: 0;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .assignee-dashboard .assignee-main {
+    margin-left: 0;
+  }
+
+  .assignee-dashboard .assignee-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .assignee-dashboard .header-search {
+    width: 100%;
+  }
+
+  .assignee-dashboard .kanban-board {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+
+  .assignee-dashboard .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
